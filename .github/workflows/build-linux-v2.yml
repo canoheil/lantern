@@ -160,7 +160,7 @@ jobs:
             echo "--- RPM dependencies ---"
             rpm -qpR "$RPM_PKG"
             RPM_TMP="$(mktemp -d)"
-            (cd "$RPM_TMP" && rpm2cpio "$OLDPWD/$RPM_PKG" | cpio -idm --quiet)
+            (cd "$RPM_TMP" && rpm2cpio "$OLDPWD/$RPM_PKG" | cpio -idm --no-absolute-filenames --quiet)
             ./scripts/ci/verify_cpu_baseline.sh "$RPM_TMP/usr/lib/lantern"
             rm -rf "$RPM_TMP"
 
@@ -305,7 +305,7 @@ jobs:
           rpm_hashes = {}
           with tempfile.TemporaryDirectory() as rtmp:
               subprocess.run(
-                  f'rpm2cpio "{os.path.abspath(rpm_pkg)}" | cpio -idm --quiet',
+                  f'rpm2cpio "{os.path.abspath(rpm_pkg)}" | cpio -idm --no-absolute-filenames --quiet',
                   shell=True, cwd=rtmp, check=True,
               )
               for p in find_elfs(os.path.join(rtmp, 'usr/lib/lantern')):
