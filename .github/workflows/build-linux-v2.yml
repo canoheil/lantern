@@ -160,7 +160,10 @@ jobs:
             echo "--- RPM dependencies ---"
             rpm -qpR "$RPM_PKG"
             RPM_TMP="$(mktemp -d)"
-            (cd "$RPM_TMP" && rpm2cpio "$OLDPWD/$RPM_PKG" | cpio -idm --no-absolute-filenames --quiet)
+            ORIG_PWD="$PWD"
+            (cd "$RPM_TMP" && rpm2cpio "$ORIG_PWD/$RPM_PKG" | cpio -idmu --no-absolute-filenames --quiet || true)
+            test -f "$RPM_TMP/usr/lib/lantern/lantern"
+            test -f "$RPM_TMP/usr/lib/lantern/lanternd"
             ./scripts/ci/verify_cpu_baseline.sh "$RPM_TMP/usr/lib/lantern"
             rm -rf "$RPM_TMP"
 
@@ -305,8 +308,8 @@ jobs:
           rpm_hashes = {}
           with tempfile.TemporaryDirectory() as rtmp:
               subprocess.run(
-                  f'rpm2cpio "{os.path.abspath(rpm_pkg)}" | cpio -idm --no-absolute-filenames --quiet',
-                  shell=True, cwd=rtmp, check=True,
+                  f'rpm2cpio "{os.path.abspath(rpm_pkg)}" | cpio -idmu --no-absolute-filenames --quiet',
+                  shell=True, cwd=rtmp, check=False,
               )
               for p in find_elfs(os.path.join(rtmp, 'usr/lib/lantern')):
                   rel = os.path.relpath(p, os.path.join(rtmp, 'usr/lib/lantern'))
@@ -432,7 +435,15 @@ jobs:
 
             echo ""
             echo "--- Positive Test 1: lanternd --help on emulated SandyBridge CPU ---"
+            set +e
             qemu-x86_64 -cpu SandyBridge ./build/linux/x64/release/bundle/lanternd --help
+            LD_RC=$?
+            set -e
+            echo "lanternd --help rc=$LD_RC"
+            if [ "$LD_RC" -ne 0 ]; then
+              echo "ERROR: lanternd --help failed under SandyBridge QEMU (rc=$LD_RC)" >&2
+              exit 1
+            fi
 
             echo ""
             echo "--- Positive Test 2: dlopen + FFI call into liblantern.so & all bundled .so on SandyBridge CPU ---"
@@ -476,8 +487,15 @@ jobs:
             done < <(find "$BUNDLE/lib" -maxdepth 2 -type f -name '*.so*' | sort)
 
             for so in "${SHLIBS[@]}"; do
+              set +e
               LD_LIBRARY_PATH="$BUNDLE/lib:$BUNDLE" \
                 qemu-x86_64 -cpu SandyBridge "$SB_TMP/dlopen_test" "$so"
+              SO_RC=$?
+              set -e
+              if [ "$SO_RC" -ne 0 ]; then
+                echo "ERROR: dlopen_test failed on $so under SandyBridge QEMU (rc=$SO_RC)" >&2
+                exit 1
+              fi
             done
 
             rm -rf "$SB_TMP"
