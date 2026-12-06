@@ -102,7 +102,7 @@ jobs:
 
       - name: Inspect ELF ISA + scan for AVX2/FMA/BMI2 and write report
         run: |
-          set -euxo pipefail
+          set -uxo pipefail
           sudo apt-get install -y binutils >/dev/null 2>&1 || true
           BUNDLE=build/linux/x64/release/bundle
           PKG="${{ env.INSTALLER_NAME }}-${{ env.BUILD_TYPE }}.deb"
@@ -128,8 +128,8 @@ jobs:
           BAD=0
           for f in "${ELFS[@]}"; do
             note=$(readelf -n "$f" 2>/dev/null | awk -F': ' '/x86 ISA needed/{print $2}')
-            fma=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vfmadd|vfnmadd|vfmsub|vfnmsub')
-            v3suspect=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vpbroadcast|vpermd|vpermq|vextracti128|vinserti128|vbroadcasti128|vgather|vpgather|vbmi|vp?mul.*%zmm')
+            fma=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vfmadd|vfnmadd|vfmsub|vfnmsub' || true)
+            v3suspect=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vpbroadcast|vpermd|vpermq|vextracti128|vinserti128|vbroadcasti128|vgather|vpgather|vbmi|vp?mul.*%zmm' || true)
             if echo ",${note}," | grep -q ',x86-64-v3,' || echo ",${note}," | grep -q ',x86-64-v4,'; then
               echo "FAIL: $f requires [${note}]" >> isa-report.md
               BAD=1
