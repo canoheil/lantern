@@ -2,6 +2,15 @@
 cmake_minimum_required(VERSION 3.13)
 project(runner LANGUAGES CXX)
 
+# Compile the Flutter C++ launcher for the x86-64-v2 baseline so it runs on
+# Sandy Bridge-class CPUs. The GitHub ubuntu-latest (Ubuntu 26.04, amd64v3) toolchain
+# otherwise defaults to -march=x86-64-v3 and, more importantly, links glibc startup
+# objects whose x86-64-v3 ELF note makes glibc refuse to start the binary on an
+# x86-64-v2 CPU ("CPU ISA level is lower than required"). Keep this Linux-only.
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|amd64")
+  add_compile_options(-march=x86-64-v2 -mtune=generic)
+endif()
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "lantern")

@@ -512,11 +512,32 @@ require-ac-username: guard-AC_USERNAME ## App Store Connect username - needed fo
 .PHONY: require-ac-password
 require-ac-password: guard-AC_PASSWORD ## App Store Connect password - needed for notarizing macOS apps.
 
+# x86-64-v2 baseline for native Linux binaries (Sandy Bridge / x86-64-v2 CPUs).
+#
+# Background: the official Linux binaries were built on GitHub's `ubuntu-latest`
+# runner, which in the current fleet is Ubuntu 26.04 configured with the
+# `amd64v3` architecture variant. On such a host gcc defaults to
+# `-march=x86-64-v3` AND the glibc startup objects (Scrt1.o, crt1.o, ...) carry
+# the `x86-64-v3` ELF note (GNU_PROPERTY_X86_ISA_1_NEEDED). The linker copies that
+# note into every CGO/C++ binary, so glibc refuses to start them on an x86-64-v2
+# CPU with "CPU ISA level is lower than required". GOAMD64 alone does NOT fix it
+# because the note comes from the C startup object, not from Go codegen.
+#
+# Fix: build the Linux native components for the x86-64-v2 microarchitecture.
+# `GOAMD64=v2` bounds Go codegen; the CGO flags bound the C/C++ glue. The CI
+# runner / Docker base are pinned to Ubuntu 24.04 (a non-amd64v3 toolchain) so the
+# crt*.o startup objects no longer stamp the v3 note.
+GOAMD64 ?= v2
+LINUX_CGO_ARCH_FLAGS ?= -march=x86-64-v2 -mtune=generic
+# Empty by default so macOS/Windows desktop builds are untouched; the Linux targets
+# below fill it in.
+CGO_ARCH_FLAGS ?=
+
 ifeq ($(OS),Windows_NT)
   NORMALIZED_CURDIR := $(subst \,/,$(CURDIR))
   SETENV = set CGO_ENABLED=1&& set CGO_CFLAGS=-I$(NORMALIZED_CURDIR)/dart_api_dl/include&& set CGO_LDFLAGS=$(WINDOWS_CGO_LDFLAGS)&&
 else
-  SETENV = CGO_ENABLED=1 CGO_CFLAGS=-I$(CURDIR)/dart_api_dl/include
+  SETENV = CGO_ENABLED=1 CGO_CFLAGS="-I$(CURDIR)/dart_api_dl/include $(CGO_ARCH_FLAGS)"
 endif
 
 .PHONY: desktop-lib
@@ -716,11 +737,15 @@ linux-arm64-obfuscated: $(GO_SOURCES)
 linux-amd64: $(LINUX_LIB_AMD64)
 
 $(LINUX_LIB_AMD64): $(GO_SOURCES) $(MAYBE_STEALTH_PROFILE)
-	CC=$(LINUX_CC_AMD64) GOOS=linux GOARCH=amd64 LIB_NAME=$@ $(MAKE) desktop-lib
+	CC=$(LINUX_CC_AMD64) GOOS=linux GOARCH=amd64 GOAMD64=$(GOAMD64) \
+		CGO_ARCH_FLAGS="$(LINUX_CGO_ARCH_FLAGS)" CGO_CXXFLAGS="$(LINUX_CGO_ARCH_FLAGS)" \
+		LIB_NAME=$@ $(MAKE) desktop-lib
 
 .PHONY: linux-amd64-obfuscated
 linux-amd64-obfuscated: $(GO_SOURCES)
-	CC=$(LINUX_CC_AMD64) GOOS=linux GOARCH=amd64 LIB_NAME=$(LINUX_LIB_AMD64) $(MAKE) desktop-lib-obfuscated
+	CC=$(LINUX_CC_AMD64) GOOS=linux GOARCH=amd64 GOAMD64=$(GOAMD64) \
+		CGO_ARCH_FLAGS="$(LINUX_CGO_ARCH_FLAGS)" CGO_CXXFLAGS="$(LINUX_CGO_ARCH_FLAGS)" \
+		LIB_NAME=$(LINUX_LIB_AMD64) $(MAKE) desktop-lib-obfuscated
 
 .PHONY: linux
 linux: linux-$(LINUX_TARGET_ARCH)
@@ -737,7 +762,8 @@ linux-obfuscated: linux-$(LINUX_TARGET_ARCH)-obfuscated
 
 lanternd-linux-amd64: $(GO_SOURCES) $(MAYBE_STEALTH_PROFILE)
 	$(call MKDIR_P,$(dir $(LANTERND_LINUX_AMD64)))
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=1 \
+	GOOS=linux GOARCH=amd64 GOAMD64=$(GOAMD64) CGO_ENABLED=1 \
+		CGO_CFLAGS="$(LINUX_CGO_ARCH_FLAGS)" CGO_CXXFLAGS="$(LINUX_CGO_ARCH_FLAGS)" \
 		go build -mod=mod -v -trimpath -tags "$(TAGS)$(STEALTH_GO_TAGS)" \
 		-ldflags "-w -s $(LANTERND_EXTRA_LDFLAGS)" \
 		-o $(LANTERND_LINUX_AMD64) $(LANTERND_SRC)
@@ -753,7 +779,8 @@ lanternd-linux-arm64: $(GO_SOURCES) $(MAYBE_STEALTH_PROFILE)
 
 lanternd-linux-amd64-obfuscated: check-garble-seed $(GO_SOURCES)
 	$(call MKDIR_P,$(dir $(LANTERND_LINUX_AMD64)))
-	@$(GARBLE_ENV) GOOS=linux GOARCH=amd64 CGO_ENABLED=1 \
+	@$(GARBLE_ENV) GOOS=linux GOARCH=amd64 GOAMD64=$(GOAMD64) CGO_ENABLED=1 \
+		CGO_CFLAGS="$(LINUX_CGO_ARCH_FLAGS)" CGO_CXXFLAGS="$(LINUX_CGO_ARCH_FLAGS)" \
 		$(GARBLE_BUILD) -mod=mod -v -trimpath -tags "$(TAGS)" \
 		-ldflags "$(GARBLE_LDFLAGS) $(EXTRA_LDFLAGS)" \
 		-o $(LANTERND_LINUX_AMD64) $(LANTERND_SRC)
@@ -804,6 +831,17 @@ linux-release-ci: linux pubget gen $(MAYBE_STEALTH_PROFILE)
 .PHONY: verify-linux-package
 verify-linux-package:
 	./scripts/ci/verify_linux_package.sh $(LINUX_INSTALLER_DEB)
+
+# Reject any built Linux binary that demands an x86-64 microarchitecture above v2
+# (the `amd64v3` runner stamps the x86-64-v3 ELF note that makes glibc refuse to
+# start the binary on Sandy Bridge-class CPUs). Run after a Linux build.
+.PHONY: verify-cpu-baseline
+verify-cpu-baseline:
+	./scripts/ci/verify_cpu_baseline.sh \
+		$(LINUX_LIB_BUILD) \
+		$(BIN_DIR)/linux-amd64/$(LANTERND) \
+		$(LINUX_BUNDLE_DIR_X64)/lantern \
+		$(LINUX_BUNDLE_DIR_X64)/$(LANTERN_LIB_NAME).so
 
 # Windows Build
 .PHONY: lanternd-windows-amd64 lanternd-windows-arm64 \

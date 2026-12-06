@@ -1,4 +1,7 @@
-FROM ubuntu:latest
+# Pin to Ubuntu 24.04: it ships a non-amd64v3 (x86-64 baseline) toolchain, whereas
+# ubuntu:latest now resolves to 26.04 whose amd64v3 gcc/glibc stamp CGO and C++
+# binaries with the x86-64-v3 ELF note that breaks x86-64-v2 CPUs.
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 

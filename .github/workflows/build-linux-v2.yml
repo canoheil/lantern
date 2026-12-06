@@ -1,0 +1,154 @@
+name: Build Linux x86-64-v2 (AMD64)
+
+# Builds the real Lantern Linux AMD64 release (Flutter GUI launcher, lanternd
+# daemon, liblantern.so and bundled native libraries) targeting the x86-64-v2
+# microarchitecture so it runs on Sandy Bridge-class CPUs.
+#
+# Root cause of the original "CPU ISA level is lower than required" failure: the
+# binaries were built on GitHub's ubuntu-latest runner (Ubuntu 26.04, amd64v3
+# variant). Its gcc defaults to -march=x86-64-v3 and its glibc startup objects
+# (Scrt1.o) carry the x86-64-v3 ELF note (GNU_PROPERTY_X86_ISA_1_NEEDED) which
+# the linker copies into every CGO/C++ binary, so glibc refuses to start them on
+# an x86-64-v2 CPU. Fix = build on a non-amd64v3 toolchain (ubuntu-24.04) AND
+# pin codegen to x86-64-v2 (GOAMD64=v2 + -march=x86-64-v2), which the Makefile
+# and linux/CMakeLists.txt already do for amd64.
+#
+# This workflow uses NO repository secrets: app.env is an empty placeholder, which
+# AGENTS.md states is sufficient for compile/build. Live VPN connect smoke tests
+# that require real credentials are intentionally NOT run here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type passed to the Makefile (nightly/production/...)'
+        required: false
+        default: 'nightly'
+      installer_base_name:
+        description: 'Base installer name'
+        required: false
+        default: 'lantern-installer'
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux-v2:
+    runs-on: ubuntu-24.04
+    env:
+      BUILD_TYPE: ${{ github.event.inputs.build_type || 'nightly' }}
+      INSTALLER_NAME: ${{ github.event.inputs.installer_base_name || 'lantern-installer' }}
+      LINUX_TARGET_ARCH: amd64
+      LINUX_CC_AMD64: gcc
+      # x86-64-v2 baseline (Sandy Bridge). The Makefile already applies these for
+      # amd64; they are repeated here for explicitness and to bound the Flutter
+      # Dart/Go toolchain invocation.
+      GOAMD64: v2
+      CGO_CFLAGS: -march=x86-64-v2 -mtune=generic
+      CGO_CXXFLAGS: -march=x86-64-v2 -mtune=generic
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: ./.github/actions/setup-go
+        with:
+          cache-scope: linux-v2
+
+      - name: Install Linux build dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            clang cmake pkg-config ninja-build \
+            libgtk-3-dev liblzma-dev libgl1-mesa-dev libegl1-mesa-dev \
+            libayatana-appindicator3-dev libcurl4-openssl-dev \
+            libwebkit2gtk-4.1-dev libsecret-1-dev patchelf xvfb
+
+      - name: Install ninja
+        uses: seanmiddleditch/gha-setup-ninja@master
+
+      - name: Install Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Install nfpm
+        run: make install-linux-deps
+
+      - name: Enable Flutter Linux desktop
+        run: flutter config --enable-linux-desktop
+
+      - name: Create placeholder app.env (no secrets used)
+        run: printf '' > app.env
+
+      - name: Fetch Dart deps and generate code
+        run: make pubget gen
+
+      - name: Build Linux AMD64 release (x86-64-v2)
+        run: make linux-release-ci
+
+      - name: Verify x86-64-v2 compatibility (ELF ISA notes)
+        run: make verify-cpu-baseline
+
+      - name: Verify Linux package contents
+        run: make verify-linux-package
+
+      - name: Inspect ELF ISA + scan for AVX2/FMA/BMI2 and write report
+        run: |
+          set -euxo pipefail
+          sudo apt-get install -y binutils >/dev/null 2>&1 || true
+          BUNDLE=build/linux/x64/release/bundle
+          PKG="${{ env.INSTALLER_NAME }}-${{ env.BUILD_TYPE }}.deb"
+          [ -f "$PKG" ] || PKG=$(ls -1 *.deb | head -n1)
+          echo "Package under test: $PKG"
+          TMP=$(mktemp -d)
+          dpkg-deb -x "$PKG" "$TMP/root"
+          {
+            echo "# x86-64-v2 ELF ISA verification"
+            echo ""
+            echo "Packages built: $(ls -1 *.deb *.rpm *.pkg.tar.zst 2>/dev/null | tr '\n' ' ')"
+            echo ""
+            echo "Hard gate: no binary may require an ISA level above x86-64-v2."
+            echo "Informational: AVX2/FMA/BMI2 instruction counts (runtime-dispatched"
+            echo "SIMD in crypto/compression libs is expected and safe on v2)."
+            echo ""
+          } > isa-report.md
+
+          ELFS=()
+          while IFS= read -r f; do ELFS+=("$f"); done < <(find "$BUNDLE" "$TMP/root" -type f \( -name '*.so' -o -name 'lantern' -o -name 'lanternd' \) 2>/dev/null)
+          for b in bin/linux/liblantern.so bin/linux-amd64/lanternd; do [ -f "$b" ] && ELFS+=("$b"); done
+
+          BAD=0
+          for f in "${ELFS[@]}"; do
+            note=$(readelf -n "$f" 2>/dev/null | awk -F': ' '/x86 ISA needed/{print $2}')
+            fma=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vfmadd|vfnmadd|vfmsub|vfnmsub')
+            v3suspect=$(objdump -d "$f" 2>/dev/null | grep -Eic 'vpbroadcast|vpermd|vpermq|vextracti128|vinserti128|vbroadcasti128|vgather|vpgather|vbmi|vp?mul.*%zmm')
+            if echo ",${note}," | grep -q ',x86-64-v3,' || echo ",${note}," | grep -q ',x86-64-v4,'; then
+              echo "FAIL: $f requires [${note}]" >> isa-report.md
+              BAD=1
+            else
+              echo "OK:   $f | ISA note: ${note:-<none>} | FMA insns: ${fma} | v3-suspect insns: ${v3suspect}" >> isa-report.md
+            fi
+          done
+          cat isa-report.md
+          echo "BAD=$BAD"
+          rm -rf "$TMP"
+          exit $BAD
+
+      - name: Checksums
+        if: always()
+        run: |
+          sha256sum *.deb *.rpm *.pkg.tar.zst 2>/dev/null > checksums.txt || true
+          cat checksums.txt
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lantern-linux-amd64-v2
+          path: |
+            *.deb
+            *.rpm
+            *.pkg.tar.zst
+            isa-report.md
+            checksums.txt
+          retention-days: 14

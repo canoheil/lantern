@@ -50,4 +50,16 @@ require_file "$TMP_DIR/control/postinst"
 
 require_grep "lanternd install" "$TMP_DIR/control/postinst"
 
+# x86-64-v2 compatibility gate: the extracted native binaries must not require an
+# ISA level above v2. Ubuntu 26.04 / amd64v3 runners compile C/C++ with
+# -march=x86-64-v3 and link glibc startup objects whose x86-64-v3 ELF note makes
+# glibc refuse to start the binary on Sandy Bridge-class CPUs.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -x "$SCRIPT_DIR/verify_cpu_baseline.sh" ]]; then
+  "$SCRIPT_DIR/verify_cpu_baseline.sh" \
+    "$TMP_DIR/root/usr/lib/lantern/lantern" \
+    "$TMP_DIR/root/usr/lib/lantern/lanternd" \
+    "$TMP_DIR/root/usr/lib/lantern/liblantern.so" || exit 1
+fi
+
 echo "linux package verification passed: $DEB_PATH"

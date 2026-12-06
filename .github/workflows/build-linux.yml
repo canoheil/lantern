@@ -55,7 +55,12 @@ jobs:
   build-linux:
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(inputs.linux_arch == 'arm64' && '{"include":[{"arch":"arm64","runner":"ubuntu-24.04-arm"}]}' || inputs.linux_arch == 'amd64' && '{"include":[{"arch":"amd64","runner":"ubuntu-latest"}]}' || inputs.linux_arch == 'all' && '{"include":[{"arch":"amd64","runner":"ubuntu-latest"},{"arch":"arm64","runner":"ubuntu-24.04-arm"}]}') }}
+      # Pin the amd64 runner to Ubuntu 24.04 (a non-amd64v3 toolchain). The
+      # ubuntu-latest fleet is Ubuntu 26.04 with the amd64v3 architecture variant,
+      # whose gcc defaults to -march=x86-64-v3 and whose glibc startup objects
+      # stamp every CGO/C++ binary with the x86-64-v3 ELF note, which glibc then
+      # refuses to start on x86-64-v2 CPUs ("CPU ISA level is lower than required").
+      matrix: ${{ fromJSON(inputs.linux_arch == 'arm64' && '{"include":[{"arch":"arm64","runner":"ubuntu-24.04-arm"}]}' || inputs.linux_arch == 'amd64' && '{"include":[{"arch":"amd64","runner":"ubuntu-24.04"}]}' || inputs.linux_arch == 'all' && '{"include":[{"arch":"amd64","runner":"ubuntu-24.04"},{"arch":"arm64","runner":"ubuntu-24.04-arm"}]}') }}
     env:
       AUTH_SMOKE_CREDENTIALS_AVAILABLE: ${{ secrets.AUTH_SMOKE_CREDENTIALS != '' }}
       BUILD_TYPE: ${{ inputs.build_type }}
