@@ -794,17 +794,19 @@ lanternd-linux-arm64-obfuscated: check-garble-seed $(GO_SOURCES)
 		-o $(LANTERND_LINUX_ARM64) $(LANTERND_SRC)
 	@echo "Built obfuscated lanternd (linux-arm64): $(LANTERND_LINUX_ARM64)"
 
+LINUX_FLUTTER_BUILD_ENV := $(if $(filter amd64,$(LINUX_TARGET_ARCH)),CFLAGS="$(LINUX_CGO_ARCH_FLAGS)" CXXFLAGS="$(LINUX_CGO_ARCH_FLAGS)",)
+
 .PHONY: linux-debug
 linux-debug: $(MAYBE_STEALTH_PROFILE)
 	@echo "Building Flutter app (debug) for Linux..."
-	flutter build linux --debug $(DART_DEFINES) $(STEALTH_DART_DEFINES)
+	$(LINUX_FLUTTER_BUILD_ENV) flutter build linux --debug $(DART_DEFINES) $(STEALTH_DART_DEFINES)
 
 .PHONY: linux-release linux-release-ci
 linux-release: clean linux-release-ci
 
 linux-release-ci: linux pubget gen $(MAYBE_STEALTH_PROFILE)
 	@echo "Building Flutter app (release) for Linux..."
-	flutter build linux --release $(DART_DEFINES) $(STEALTH_DART_DEFINES)
+	$(LINUX_FLUTTER_BUILD_ENV) flutter build linux --release $(DART_DEFINES) $(STEALTH_DART_DEFINES)
 	$(MAKE) lanternd-linux-$(LINUX_TARGET_ARCH)
 
 	@if [ "$(LINUX_TARGET_ARCH)" = "arm64" ]; then \
@@ -832,16 +834,15 @@ linux-release-ci: linux pubget gen $(MAYBE_STEALTH_PROFILE)
 verify-linux-package:
 	./scripts/ci/verify_linux_package.sh $(LINUX_INSTALLER_DEB)
 
-# Reject any built Linux binary that demands an x86-64 microarchitecture above v2
-# (the `amd64v3` runner stamps the x86-64-v3 ELF note that makes glibc refuse to
-# start the binary on Sandy Bridge-class CPUs). Run after a Linux build.
+# Reject any built Linux binary or bundled shared library that demands an x86-64
+# microarchitecture above v2 (the `amd64v3` runner stamps the x86-64-v3 ELF note
+# that makes glibc refuse to start the binary on Sandy Bridge-class CPUs).
 .PHONY: verify-cpu-baseline
 verify-cpu-baseline:
 	./scripts/ci/verify_cpu_baseline.sh \
 		$(LINUX_LIB_BUILD) \
 		$(BIN_DIR)/linux-amd64/$(LANTERND) \
-		$(LINUX_BUNDLE_DIR_X64)/lantern \
-		$(LINUX_BUNDLE_DIR_X64)/$(LANTERN_LIB_NAME).so
+		$(LINUX_BUNDLE_DIR_X64)
 
 # Windows Build
 .PHONY: lanternd-windows-amd64 lanternd-windows-arm64 \
