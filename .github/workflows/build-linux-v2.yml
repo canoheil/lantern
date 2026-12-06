@@ -16,6 +16,9 @@ name: Build Linux x86-64-v2 (AMD64)
 # This workflow uses NO repository secrets: app.env is an empty placeholder, which
 # AGENTS.md states is sufficient for compile/build. Live VPN connect smoke tests
 # that require real credentials are intentionally NOT run here.
+#
+# Triggers: workflow_dispatch AND push to this branch. The push trigger lets the
+# build run on GitHub-hosted runners without needing the Actions dispatch API.
 
 on:
   workflow_dispatch:
@@ -28,9 +31,14 @@ on:
         description: 'Base installer name'
         required: false
         default: 'lantern-installer'
+  push:
+    branches:
+      - arena/d1be6fcb-lantern
 
+# Needed so the workflow can commit the ELF ISA verification report back to the
+# branch (read via the contents API). The build itself needs no special perms.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-linux-v2:
@@ -41,8 +49,8 @@ jobs:
       LINUX_TARGET_ARCH: amd64
       LINUX_CC_AMD64: gcc
       # x86-64-v2 baseline (Sandy Bridge). The Makefile already applies these for
-      # amd64; they are repeated here for explicitness and to bound the Flutter
-      # Dart/Go toolchain invocation.
+      # amd64; repeated here for explicitness and to bound the Flutter/Dart/Go
+      # toolchain invocation.
       GOAMD64: v2
       CGO_CFLAGS: -march=x86-64-v2 -mtune=generic
       CGO_CXXFLAGS: -march=x86-64-v2 -mtune=generic
@@ -129,6 +137,10 @@ jobs:
               echo "OK:   $f | ISA note: ${note:-<none>} | FMA insns: ${fma} | v3-suspect insns: ${v3suspect}" >> isa-report.md
             fi
           done
+          {
+            echo ""
+            echo "RESULT: $([ $BAD -eq 0 ] && echo PASS || echo FAIL)"
+          } >> isa-report.md
           cat isa-report.md
           echo "BAD=$BAD"
           rm -rf "$TMP"
@@ -139,6 +151,29 @@ jobs:
         run: |
           sha256sum *.deb *.rpm *.pkg.tar.zst 2>/dev/null > checksums.txt || true
           cat checksums.txt
+
+      - name: Record failure note
+        if: failure()
+        run: |
+          mkdir -p build-artifacts
+          echo "BUILD/VERIFY FAILED. Inspect the workflow run logs for the failing step." > build-artifacts/build-status.txt
+          echo "See isa-report.md / checksums.txt if produced." >> build-artifacts/build-status.txt
+
+      - name: Publish verification results to branch (skip ci)
+        if: always()
+        run: |
+          set -euxo pipefail
+          mkdir -p build-artifacts
+          cp -f isa-report.md checksums.txt build-artifacts/ 2>/dev/null || true
+          git config user.email "ci@lantern.local"
+          git config user.name "Lantern v2 CI"
+          git add -A build-artifacts/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+          else
+            git commit -m "ci: publish x86-64-v2 build verification [skip ci]"
+            git push
+          fi
 
       - name: Upload artifacts
         if: always()
