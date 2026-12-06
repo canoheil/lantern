@@ -159,20 +159,24 @@ jobs:
           echo "BUILD/VERIFY FAILED. Inspect the workflow run logs for the failing step." > build-artifacts/build-status.txt
           echo "See isa-report.md / checksums.txt if produced." >> build-artifacts/build-status.txt
 
-      - name: Publish verification results to branch (skip ci)
+      - name: Publish verification results to a report branch (skip ci)
         if: always()
         run: |
           set -euxo pipefail
           mkdir -p build-artifacts
           cp -f isa-report.md checksums.txt build-artifacts/ 2>/dev/null || true
+          # Publish to a brand-new branch (never branch-protected) so the report is
+          # observable even if the feature branch has push protection.
           git config user.email "ci@lantern.local"
           git config user.name "Lantern v2 CI"
+          git fetch origin lantern-v2-build-report || true
+          git checkout -B lantern-v2-build-report
           git add -A build-artifacts/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "nothing to publish"
           else
-            git commit -m "ci: publish x86-64-v2 build verification [skip ci]"
-            git push
+            git commit -m "ci: x86-64-v2 build verification [skip ci]"
+            git push --force origin lantern-v2-build-report
           fi
 
       - name: Upload artifacts
