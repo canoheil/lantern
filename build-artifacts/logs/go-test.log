@@ -1,0 +1,250 @@
+=== RUN   TestANullOrEmptyListingIsEmpty
+--- PASS: TestANullOrEmptyListingIsEmpty (0.00s)
+=== RUN   TestRenameHelperIsLocalAndSurvivesRestarts
+--- PASS: TestRenameHelperIsLocalAndSurvivesRestarts (0.00s)
+=== RUN   TestRenameInviteNamesTheInviterAtApproval
+--- PASS: TestRenameInviteNamesTheInviterAtApproval (0.00s)
+=== RUN   TestEndAllHelpersErasesNicknames
+--- PASS: TestEndAllHelpersErasesNicknames (0.00s)
+=== RUN   TestABlankListedPairingKeepsItsTag
+--- PASS: TestABlankListedPairingKeepsItsTag (0.00s)
+=== RUN   TestInviterRowsCarryTheFriendsOutboundTag
+--- PASS: TestInviterRowsCarryTheFriendsOutboundTag (0.00s)
+=== RUN   TestBothSidesKeepThePairingKey
+--- PASS: TestBothSidesKeepThePairingKey (0.00s)
+=== RUN   TestPairingKeyAfterALostApproval
+--- PASS: TestPairingKeyAfterALostApproval (0.00s)
+=== RUN   TestPairingKeySurvivesARestartSealed
+--- PASS: TestPairingKeySurvivesARestartSealed (0.00s)
+=== RUN   TestEndPairingDropsTheKeyOnBothSides
+--- PASS: TestEndPairingDropsTheKeyOnBothSides (0.00s)
+=== RUN   TestPairingKeysAreCopies
+--- PASS: TestPairingKeysAreCopies (0.00s)
+=== RUN   TestOldStateHasNoPairingKey
+--- PASS: TestOldStateHasNoPairingKey (0.00s)
+=== RUN   TestARemoteOnlyPairingHasNoKey
+--- PASS: TestARemoteOnlyPairingHasNoKey (0.00s)
+=== RUN   TestEndAllHelpersErasesPairingKeys
+--- PASS: TestEndAllHelpersErasesPairingKeys (0.00s)
+=== RUN   TestAddPairingFillsAMissingKey
+--- PASS: TestAddPairingFillsAMissingKey (0.00s)
+=== RUN   TestRemoveAllRevokesKeysBeforeTheEndRequest
+--- PASS: TestRemoveAllRevokesKeysBeforeTheEndRequest (0.00s)
+=== RUN   TestKeysChangedRunsOnlyOnAChange
+--- PASS: TestKeysChangedRunsOnlyOnAChange (0.00s)
+=== RUN   TestLiveStatusMergesIntoHelpingRows
+--- PASS: TestLiveStatusMergesIntoHelpingRows (0.00s)
+=== RUN   TestLiveStatusMissingPairingIsNotConnected
+--- PASS: TestLiveStatusMissingPairingIsNotConnected (0.00s)
+=== RUN   TestSetLiveReportsOnlyChanges
+--- PASS: TestSetLiveReportsOnlyChanges (0.00s)
+=== RUN   TestWriteAndCloseReportsCloseErrors
+--- PASS: TestWriteAndCloseReportsCloseErrors (0.00s)
+=== RUN   TestSyncDirIgnoresOnlyUnsupported
+--- PASS: TestSyncDirIgnoresOnlyUnsupported (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/helper	0.117s
+=== RUN   TestNormalizePreservesOtherPlatforms
+--- PASS: TestNormalizePreservesOtherPlatforms (0.00s)
+=== RUN   TestBuildAliasPattern
+--- PASS: TestBuildAliasPattern (0.00s)
+=== RUN   TestBuildAliasPatternWithoutAliases
+--- PASS: TestBuildAliasPatternWithoutAliases (0.00s)
+=== RUN   TestIsAliasPattern
+--- PASS: TestIsAliasPattern (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/internal/processpath	0.004s
+?   	github.com/getlantern/lantern/lantern-core/logs	[no test files]
+=== RUN   TestGetGeoInfo
+=== RUN   TestGetGeoInfo/region_and_country
+=== RUN   TestGetGeoInfo/uses_top-level_subdivision
+=== RUN   TestGetGeoInfo/country_only
+=== RUN   TestGetGeoInfo/ipv6
+=== RUN   TestGetGeoInfo/unknown_country
+=== RUN   TestGetGeoInfo/error_status
+=== RUN   TestGetGeoInfo/malformed_body
+--- PASS: TestGetGeoInfo (0.02s)
+    --- PASS: TestGetGeoInfo/region_and_country (0.00s)
+    --- PASS: TestGetGeoInfo/uses_top-level_subdivision (0.00s)
+    --- PASS: TestGetGeoInfo/country_only (0.00s)
+    --- PASS: TestGetGeoInfo/ipv6 (0.00s)
+    --- PASS: TestGetGeoInfo/unknown_country (0.00s)
+    --- PASS: TestGetGeoInfo/error_status (0.00s)
+    --- PASS: TestGetGeoInfo/malformed_body (0.00s)
+=== RUN   TestGetGeoInfoRejectsInvalidIP
+--- PASS: TestGetGeoInfoRejectsInvalidIP (0.00s)
+=== RUN   TestGetGeoInfoDoesNotFollowRedirects
+--- PASS: TestGetGeoInfoDoesNotFollowRedirects (0.00s)
+=== RUN   TestGeoLookupUsesHTTPS
+--- PASS: TestGeoLookupUsesHTTPS (0.00s)
+=== RUN   TestGeoLocation
+=== RUN   TestGeoLocation/region_and_country
+=== RUN   TestGeoLocation/country_only
+=== RUN   TestGeoLocation/hyphenated_region
+=== RUN   TestGeoLocation/hyphenated_country
+=== RUN   TestGeoLocation/empty_lookup
+=== RUN   TestGeoLocation/garbage
+--- PASS: TestGeoLocation (0.00s)
+    --- PASS: TestGeoLocation/region_and_country (0.00s)
+    --- PASS: TestGeoLocation/country_only (0.00s)
+    --- PASS: TestGeoLocation/hyphenated_region (0.00s)
+    --- PASS: TestGeoLocation/hyphenated_country (0.00s)
+    --- PASS: TestGeoLocation/empty_lookup (0.00s)
+    --- PASS: TestGeoLocation/garbage (0.00s)
+=== RUN   TestParseInviteURL
+=== RUN   TestParseInviteURL/app_form
+=== RUN   TestParseInviteURL/https_form
+=== RUN   TestParseInviteURL/scheme_form
+=== RUN   TestParseInviteURL/nickname_from_join_screen
+=== RUN   TestParseInviteURL/alias_fallback
+=== RUN   TestParseInviteURL/ip_fallback
+=== RUN   TestParseInviteURL/missing_token
+=== RUN   TestParseInviteURL/proxy_url
+=== RUN   TestParseInviteURL/near-miss_path
+=== RUN   TestParseInviteURL/near-miss_host
+=== RUN   TestParseInviteURL/empty
+--- PASS: TestParseInviteURL (0.00s)
+    --- PASS: TestParseInviteURL/app_form (0.00s)
+    --- PASS: TestParseInviteURL/https_form (0.00s)
+    --- PASS: TestParseInviteURL/scheme_form (0.00s)
+    --- PASS: TestParseInviteURL/nickname_from_join_screen (0.00s)
+    --- PASS: TestParseInviteURL/alias_fallback (0.00s)
+    --- PASS: TestParseInviteURL/ip_fallback (0.00s)
+    --- PASS: TestParseInviteURL/missing_token (0.00s)
+    --- PASS: TestParseInviteURL/proxy_url (0.00s)
+    --- PASS: TestParseInviteURL/near-miss_path (0.00s)
+    --- PASS: TestParseInviteURL/near-miss_host (0.00s)
+    --- PASS: TestParseInviteURL/empty (0.00s)
+=== RUN   TestParseLocation
+=== RUN   TestParseLocation/digitalocean
+=== RUN   TestParseLocation/digitalocean_uppercase_city
+=== RUN   TestParseLocation/gcp_zone
+=== RUN   TestParseLocation/gcp_hyphenated_city
+=== RUN   TestParseLocation/garbage
+--- PASS: TestParseLocation (0.00s)
+    --- PASS: TestParseLocation/digitalocean (0.00s)
+    --- PASS: TestParseLocation/digitalocean_uppercase_city (0.00s)
+    --- PASS: TestParseLocation/gcp_zone (0.00s)
+    --- PASS: TestParseLocation/gcp_hyphenated_city (0.00s)
+    --- PASS: TestParseLocation/garbage (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/private-server	0.026s
+?   	github.com/getlantern/lantern/lantern-core/stub	[no test files]
+=== RUN   TestFeedAndInstallerUseFrontingWhenDirectAccessFails
+=== RUN   TestFeedAndInstallerUseFrontingWhenDirectAccessFails/update.getlantern.org
+=== RUN   TestFeedAndInstallerUseFrontingWhenDirectAccessFails/s3.amazonaws.com/lantern.io
+--- PASS: TestFeedAndInstallerUseFrontingWhenDirectAccessFails (0.01s)
+    --- PASS: TestFeedAndInstallerUseFrontingWhenDirectAccessFails/update.getlantern.org (0.01s)
+    --- PASS: TestFeedAndInstallerUseFrontingWhenDirectAccessFails/s3.amazonaws.com/lantern.io (0.00s)
+=== RUN   TestRelayRejectsUnregisteredRequests
+--- PASS: TestRelayRejectsUnregisteredRequests (0.00s)
+=== RUN   TestFeedRejectsInvalidContentAndOrigins
+--- PASS: TestFeedRejectsInvalidContentAndOrigins (0.03s)
+=== RUN   TestInstallerRedirectCannotEscapeToS3
+--- PASS: TestInstallerRedirectCannotEscapeToS3 (0.00s)
+=== RUN   TestFeedRefreshKeepsPreviouslyOfferedInstallers
+--- PASS: TestFeedRefreshKeepsPreviouslyOfferedInstallers (0.00s)
+=== RUN   TestInstallerStreamsAndCancels
+--- PASS: TestInstallerStreamsAndCancels (0.00s)
+=== RUN   TestDirectHeaderTimeoutDoesNotLimitResponseBody
+--- PASS: TestDirectHeaderTimeoutDoesNotLimitResponseBody (0.02s)
+=== RUN   TestHeaderTimeoutCancelsStalledRequests
+--- PASS: TestHeaderTimeoutCancelsStalledRequests (0.01s)
+=== RUN   TestIdleTimeoutIsReportedAsDeadline
+--- PASS: TestIdleTimeoutIsReportedAsDeadline (0.00s)
+=== RUN   TestCallerCancellationDoesNotTryFronting
+--- PASS: TestCallerCancellationDoesNotTryFronting (0.00s)
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults/200
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults/206
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults/404
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults/403
+=== RUN   TestDeliveryFallsBackOnRejectionButPreservesOriginResults/503
+--- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults (0.00s)
+    --- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults/200 (0.00s)
+    --- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults/206 (0.00s)
+    --- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults/404 (0.00s)
+    --- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults/403 (0.00s)
+    --- PASS: TestDeliveryFallsBackOnRejectionButPreservesOriginResults/503 (0.00s)
+=== RUN   TestFeedURLValidation
+--- PASS: TestFeedURLValidation (0.00s)
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout/progress
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout/eof
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout/unrelated_error
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout/cancellation
+=== RUN   TestDownloadBodyPreservesReadResultsAfterIdleTimeout/wrapped_cancellation
+--- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout (0.00s)
+    --- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout/progress (0.00s)
+    --- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout/eof (0.00s)
+    --- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout/unrelated_error (0.00s)
+    --- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout/cancellation (0.00s)
+    --- PASS: TestDownloadBodyPreservesReadResultsAfterIdleTimeout/wrapped_cancellation (0.00s)
+=== RUN   TestDownloadBodyRemembersTimeoutForLaterRead
+--- PASS: TestDownloadBodyRemembersTimeoutForLaterRead (0.00s)
+=== RUN   TestDownloadBodyPreservesCallerCancellation
+=== RUN   TestDownloadBodyPreservesCallerCancellation/close=false
+=== RUN   TestDownloadBodyPreservesCallerCancellation/close=true
+--- PASS: TestDownloadBodyPreservesCallerCancellation (0.00s)
+    --- PASS: TestDownloadBodyPreservesCallerCancellation/close=false (0.00s)
+    --- PASS: TestDownloadBodyPreservesCallerCancellation/close=true (0.00s)
+=== RUN   TestDownloadBodyCompletedReadsDoNotCancelDownload
+--- PASS: TestDownloadBodyCompletedReadsDoNotCancelDownload (0.00s)
+=== RUN   TestDownloadBodyCompletionRacesIdleTimeout
+--- PASS: TestDownloadBodyCompletionRacesIdleTimeout (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/updaterelay	0.082s
+=== RUN   TestSameInterfaceUpdateListener
+--- PASS: TestSameInterfaceUpdateListener (0.00s)
+=== RUN   TestIsHighVolumeEvent
+--- PASS: TestIsHighVolumeEvent (0.00s)
+=== RUN   TestRunOffCgoStackPreservesErrorIdentity
+=== RUN   TestRunOffCgoStackPreservesErrorIdentity/bare_sentinel
+=== RUN   TestRunOffCgoStackPreservesErrorIdentity/wrapped_sentinel
+--- PASS: TestRunOffCgoStackPreservesErrorIdentity (0.00s)
+    --- PASS: TestRunOffCgoStackPreservesErrorIdentity/bare_sentinel (0.00s)
+    --- PASS: TestRunOffCgoStackPreservesErrorIdentity/wrapped_sentinel (0.00s)
+=== RUN   TestRunOffCgoStackSanitizesUnsafeMessages
+=== RUN   TestRunOffCgoStackSanitizesUnsafeMessages/invalid_utf-8_is_replaced
+=== RUN   TestRunOffCgoStackSanitizesUnsafeMessages/empty_message_gets_a_stand-in
+--- PASS: TestRunOffCgoStackSanitizesUnsafeMessages (0.00s)
+    --- PASS: TestRunOffCgoStackSanitizesUnsafeMessages/invalid_utf-8_is_replaced (0.00s)
+    --- PASS: TestRunOffCgoStackSanitizesUnsafeMessages/empty_message_gets_a_stand-in (0.00s)
+=== RUN   TestRunOffCgoStackFreezesTheMessage
+--- PASS: TestRunOffCgoStackFreezesTheMessage (0.00s)
+=== RUN   TestRunOffCgoStackSurvivesTypedNilError
+2026/12/06 16:13:00 ERROR panic formatting error for gomobile panic="runtime error: invalid memory address or nil pointer dereference" stack="goroutine 23 [running]:\nruntime/debug.Stack()\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/runtime/debug/stack.go:26 +0x5e\ngithub.com/getlantern/lantern/lantern-core/utils.sanitizeForGomobile.func1()\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:81 +0x58\npanic({0x11358a0?, 0x1f37cb0?})\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/runtime/panic.go:860 +0x13a\ngithub.com/getlantern/lantern/lantern-core/utils.(*typedNilError).Error(0x20?)\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack_test.go:99\ngithub.com/getlantern/lantern/lantern-core/utils.sanitizeForGomobile({0x13c24a0, 0x0})\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:89 +0x85\ngithub.com/getlantern/lantern/lantern-core/utils.RunOffCgoStack[...](0x34f8bb174f50)\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:54 +0xb4\ngithub.com/getlantern/lantern/lantern-core/utils.TestRunOffCgoStackSurvivesTypedNilError(0x34f8bb1a6008)\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack_test.go:103 +0x46\ntesting.tRunner(0x34f8bb1a6008, 0x13b2f18)\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/testing/testing.go:2101 +0x4c5\n"
+--- PASS: TestRunOffCgoStackSurvivesTypedNilError (0.00s)
+=== RUN   TestRunOffCgoStackNilErrorStaysNil
+--- PASS: TestRunOffCgoStackNilErrorStaysNil (0.00s)
+=== RUN   TestRunOffCgoStackRecoversPanic
+2026/12/06 16:13:00 ERROR panic in RunOffCgoStack panic=boom stack="goroutine 28 [running]:\nruntime/debug.Stack()\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/runtime/debug/stack.go:26 +0x5e\ngithub.com/getlantern/lantern/lantern-core/utils.RunOffCgoStack[...].func1.1()\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:45 +0x45\npanic({0x10a87c0?, 0x13bb2a0?})\n\t/opt/hostedtoolcache/go/1.26.11/x64/src/runtime/panic.go:860 +0x13a\ngithub.com/getlantern/lantern/lantern-core/utils.TestRunOffCgoStackRecoversPanic.func1()\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack_test.go:129 +0x25\ngithub.com/getlantern/lantern/lantern-core/utils.RunOffCgoStack[...].func1()\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:50 +0x5c\ncreated by github.com/getlantern/lantern/lantern-core/utils.RunOffCgoStack[...] in goroutine 27\n\t/home/runner/work/lantern/lantern/lantern-core/utils/gostack.go:42 +0x90\n"
+--- PASS: TestRunOffCgoStackRecoversPanic (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/utils	0.006s
+=== RUN   TestLoadAttachmentsReturnsNilForEmptyInput
+--- PASS: TestLoadAttachmentsReturnsNilForEmptyInput (0.00s)
+=== RUN   TestBuildAttachmentReadsImageData
+--- PASS: TestBuildAttachmentReadsImageData (0.00s)
+=== RUN   TestBuildAttachmentAllowsCachedSizeMismatch
+--- PASS: TestBuildAttachmentAllowsCachedSizeMismatch (0.00s)
+=== RUN   TestBuildAttachmentRejectsEmptyFiles
+--- PASS: TestBuildAttachmentRejectsEmptyFiles (0.00s)
+=== RUN   TestLoadAttachmentsEnforcesLimitsBeforeReading
+--- PASS: TestLoadAttachmentsEnforcesLimitsBeforeReading (0.00s)
+=== RUN   TestLoadAttachmentsRejectsTotalSizeOverLimit
+--- PASS: TestLoadAttachmentsRejectsTotalSizeOverLimit (0.00s)
+=== RUN   TestLoadAttachmentsRejectsUnsupportedTypes
+--- PASS: TestLoadAttachmentsRejectsUnsupportedTypes (0.00s)
+=== RUN   TestLoadAttachmentsRejectsMismatchedImageContent
+--- PASS: TestLoadAttachmentsRejectsMismatchedImageContent (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/utils/reportissue	0.005s
+=== RUN   TestConnectToServerSerializesRequests
+--- PASS: TestConnectToServerSerializesRequests (0.10s)
+=== RUN   TestLinkEndpointFilterStopsFDReader
+--- PASS: TestLinkEndpointFilterStopsFDReader (0.00s)
+=== RUN   TestLinkEndpointFilterPreservesDetach
+--- PASS: TestLinkEndpointFilterPreservesDetach (0.00s)
+PASS
+ok  	github.com/getlantern/lantern/lantern-core/vpn_tunnel	0.109s

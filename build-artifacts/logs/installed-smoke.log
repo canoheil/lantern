@@ -1,0 +1,250 @@
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/datachannel version=v1.6.3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/dtls/v3 version=v3.1.15 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/ice/v4 version=v4.4.8 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/interceptor version=v0.1.49 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/logging version=v0.2.4 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/mdns/v2 version=v2.2.2 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/randutil version=v0.1.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/rtcp version=v1.2.20 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/rtp version=v1.10.6 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/sctp version=v1.12.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/sdp/v3 version=v3.0.20 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/srtp/v3 version=v3.1.3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/stun/v4 version=v4.0.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/transport/v5 version=v5.1.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/turn/v5 version=v5.1.2 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pion/webrtc/v4 version=v4.2.25 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/pkg/errors version=v0.9.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/protolambda/ctxlock version=v0.1.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/quic-go/qpack version=v0.6.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/quic-go/quic-go version=v0.62.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/refraction-networking/utls version=v1.8.2 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/refraction-networking/water version=v0.7.1-alpha replacedBy=github.com/getlantern/water@v0.7.1-alpha.0.20260309190745-bd547c14b4aa pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/rs/dnscache version=v0.0.0-20211102005908-e0241e321417 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/bbolt version=v0.0.0-20260915102804-500ee1e84832 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/cors version=v1.2.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/fswatch version=v0.1.2 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/gvisor version=v0.0.0-20250325023245-7a9c0f5725fb replacedBy=github.com/sagernet/gvisor@v0.0.0-20260727.0-sing-box-mod.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/netlink version=v0.0.0-20260814022025-64455d367bbf pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/nftables version=v0.3.0-mod.4 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/quic-go version=v0.61.0-sing-box-mod.7 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing version=v0.9.7-0.20261125120603-879f83111cc3 replacedBy=github.com/getlantern/sing@v0.9.7-lantern.7 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=INFO msg="build dep" path=github.com/sagernet/sing-box version=v1.14.2 replacedBy=github.com/getlantern/sing-box-minimal@v1.14.2-lantern.3 pkg=radiance source.func=logBuildInfo source.file=init.go:168
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-box version=v1.14.2 replacedBy=github.com/getlantern/sing-box-minimal@v1.14.2-lantern.3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-mux version=v0.3.8 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-quic version=v0.7.1-0.20260924092235-6a3a24d65b99 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-shadowsocks version=v0.2.8 replacedBy=github.com/getlantern/sing-shadowsocks@v0.2.8-lantern.3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-shadowsocks2 version=v0.2.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-shadowtls version=v0.2.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-snell version=v0.0.0-20260829071736-20f2eaec77c3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-tun version=v0.9.6-0.20260924001923-ddaa4ca25e3b replacedBy=github.com/getlantern/sing-tun@v0.9.6-lantern pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/sing-vmess version=v0.2.9-0.20260929152519-9b95ab8c9478 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/smux version=v1.5.50-sing-box-mod.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/wireguard-go version=v0.0.7 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sagernet/ws version=v0.0.0-20231204124109-acfe8907c854 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/shadowsocks/go-shadowsocks2 version=v0.1.5 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/sorairolake/lzip-go version=v0.3.8 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/spaolacci/murmur3 version=v1.1.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/spf13/afero version=v1.15.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/tetratelabs/wazero version=v1.11.0 replacedBy=github.com/getlantern/wazero@v1.11.0-water.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/theodorsm/covert-dtls version=v1.5.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/tidwall/btree version=v1.8.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/tkuchiki/go-timezone version=v0.2.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/ulikunitz/xz version=v0.5.15 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/vishvananda/netns version=v0.0.5 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/wlynxg/anet version=v0.0.5 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=github.com/zeebo/blake3 version=v0.2.4 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2 version=v2.11.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.etcd.io/bbolt version=v1.4.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/auto/sdk version=v1.2.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/contrib/bridges/otelslog version=v0.20.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp version=v0.70.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc version=v0.22.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc version=v1.46.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/exporters/otlp/otlptrace version=v1.46.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc version=v1.46.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/log version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/metric version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/sdk version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/sdk/log version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/sdk/metric version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/otel/trace version=v1.47.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.opentelemetry.io/proto/otlp version=v1.11.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.uber.org/mock version=v0.5.2 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.uber.org/multierr version=v1.11.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.uber.org/zap version=v1.27.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go.uber.org/zap/exp version=v0.3.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go4.org version=v0.0.0-20230225012048-214862532bf5 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=go4.org/netipx version=v0.0.0-20231129151722-fdeea329fbba pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.getoutline.org/sdk version=v0.1.0 replacedBy=github.com/getlantern/outline-sdk@v0.1.0-lantern.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.getoutline.org/sdk/x version=v0.3.0 replacedBy=github.com/getlantern/outline-sdk/x@v0.3.0-lantern.3 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.org/x/crypto version=v0.58.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.org/x/exp version=v0.0.0-20260410095643-746e56fc9e2f pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.org/x/mod version=v0.41.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.org/x/net version=v0.62.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.385 UTC" level=DEBUG msg="build dep" path=golang.org/x/oauth2 version=v0.36.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=golang.org/x/sync version=v0.24.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=golang.org/x/sys version=v0.49.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=golang.org/x/text version=v0.43.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=golang.org/x/time version=v0.15.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=golang.zx2c4.com/wireguard/wgctrl version=v0.0.0-20241231184526-a9ab2273dd10 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=google.golang.org/genproto/googleapis/api version=v0.0.0-20260819154853-08b0e4226688 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=google.golang.org/genproto/googleapis/rpc version=v0.0.0-20260819154853-08b0e4226688 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=google.golang.org/grpc version=v1.85.0 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=google.golang.org/protobuf version=v1.36.12 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=gopkg.in/natefinch/lumberjack.v2 version=v2.2.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=gopkg.in/yaml.v3 version=v3.0.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="build dep" path=lukechampine.com/blake3 version=v1.4.1 pkg=radiance source.func=logBuildInfo source.file=init.go:170
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="Starting LanternCore initialization" pkg=lantern source.func=(*LanternCore).initialize source.file=lantern/lantern-core/core.go:334
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="LanternCore initialized successfully" pkg=lantern source.func=(*LanternCore).initialize source.file=lantern/lantern-core/core.go:387
+time="2026-12-06 16:11:20.386 UTC" level=DEBUG msg="Radiance setup successfully" source=ffi.go:150
+time="2026-12-06 16:11:20.400 UTC" level=INFO msg=[vpn-state-trace] hop=sse_parsed data="{\"Event\":null,\"status\":\"disconnected\"}" ts_ms=1796573480400 pkg=radiance source.func=(*Client).sseStream source.file=client_nonmobile.go:133
+time="2026-12-06 16:11:20.400 UTC" level=INFO msg=[vpn-state-trace] hop=ffi_to_port status=disconnected ts_ms=1796573480400 source=ffi.go:585
+time="2026-12-06 16:11:20.400 UTC" level=DEBUG msg="sendStatusToPort called" status=disconnected source=ffi.go:538
+time="2026-12-06 16:11:20.400 UTC" level=DEBUG msg="Sending status to port" port=6259038496181363 source=ffi.go:548
+time="2026-12-06 16:11:20.400 UTC" level=DEBUG msg="Marshalled status data" data="{\"status\":\"disconnected\"}" source=ffi.go:550
+time="2026-12-06 16:11:20.400 UTC" level=DEBUG msg="Status sent to port successfully" status=disconnected source=ffi.go:552
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" type=peer-snapshot source=ffi.go:90
+time="2026-12-06 16:11:20.401 UTC" level=INFO msg=[vpn-state-trace] hop=sse_parsed data="{\"Event\":null,\"status\":\"disconnected\"}" ts_ms=1796573480401 pkg=radiance source.func=(*Client).sseStream source.file=client_nonmobile.go:133
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Config updated, notifying Flutter" pkg=lantern source.func=(*LanternCore).listenConfigEvents.func1 source.file=lantern/lantern-core/core.go:489
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.401 UTC" level=INFO msg=[vpn-state-trace] hop=sse_parsed data="{\"Event\":null,\"status\":\"disconnected\"}" ts_ms=1796573480401 pkg=radiance source.func=(*Client).sseStream source.file=client_nonmobile.go:133
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" type=unbounded-snapshot source=ffi.go:90
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Config event: country code updated" countryCode=US pkg=lantern source.func=(*LanternCore).listenConfigEvents.func1 source.file=lantern/lantern-core/core.go:494
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.401 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+time="2026-12-06 16:11:20.403 UTC" level=INFO msg="Raised nightly log level from info to debug" pkg=lantern source.func=migrateNightlyLogLevel source.file=lantern/lantern-core/loglevel.go:72
+[Info] app-Logger: Notification plugin initialized: true
+[Info] app-Logger: Notifications enabled: true
+[Debug] app-Logger: NotificationService initialized
+[Info] app-Logger: Device info: {appName: lantern, version: 24.04.5 LTS (Noble Numbat), buildNumber: 96, platform: Linux, name: Ubuntu, id: ubuntu, prettyName: Ubuntu 24.04.5 LTS}
+[Debug] app-Logger: LanternService initialized
+[Info] app-Logger: All services injected ✅
+[Info] app-Logger: No stored settings found, saving defaults: {themeMode: system, environment: prod, locale: C, userLoggedIn: false, showSplashScreen: true, telemetryDialogDismissed: false, successfulConnection: false, dataCapThreshold: , onboardingCompleted: false, personalProxiesIntroSeen: false}
+[Debug] app-Logger: ServerLocationNotifier.build() cached=false type=auto city=
+[Debug] app-Logger: fetchServerLocation: VPN not connected (VPNStatus.disconnected), using cached value
+[Debug] app-Logger: Fetching feature flags...
+➜ There are no translations in "c" for "status_off".
+➜ There are no translations in "c" for "connect".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "smart_routing".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "join_server".
+➜ There are no translations in "c" for "show".
+➜ There are no translations in "c" for "quit".
+➜ There are no translations in "c" for "app_name".
+[Info] app-Logger: LanternStatus.fromJson {status: disconnected}
+[Info] app-Logger: [vpn-state-trace] hop=dart_applied status=disconnected ts_ms=1796573480430
+time="2026-12-06 16:11:20.431 UTC" level=DEBUG msg="Getting user data locally" source=ffi.go:732
+➜ There are no translations in "c" for "status_off".
+➜ There are no translations in "c" for "connect".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "smart_routing".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "enable_action_mode".
+➜ There are no translations in "c" for "join_server".
+➜ There are no translations in "c" for "show".
+➜ There are no translations in "c" for "quit".
+➜ There are no translations in "c" for "app_name".
+[Debug] app-Logger: Feature flags fetched successfully: {direct_exit: true, helper_invites: true, helper_reverse: true, otel.logs: false, otel.metrics: false, otel.purchase_events: true, otel.traces: true, personal_proxies_intro: true, private.gcp: false, proxyless: false, unbounded: true}
+[Debug] app-Logger: Pushing fastest server to Smart Location: tag=vless-out-vless-reality-global-8b97f6de-3117-4a05-9c23-e748a839aa1a delay=7ms
+[Debug] app-Logger: updateServerLocation: type=auto name= city=Ashburn
+➜ There are no translations in "c" for "status_off".
+➜ There are no translations in "c" for "connect".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "smart_routing".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "enable_action_mode".
+➜ There are no translations in "c" for "join_server".
+➜ There are no translations in "c" for "show".
+➜ There are no translations in "c" for "quit".
+➜ There are no translations in "c" for "app_name".
+➜ There are no translations in "c" for "status_off".
+➜ There are no translations in "c" for "connect".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "smart_routing".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "enable_action_mode".
+➜ There are no translations in "c" for "join_server".
+➜ There are no translations in "c" for "show".
+➜ There are no translations in "c" for "quit".
+➜ There are no translations in "c" for "app_name".
+[Debug] app-Logger: Using app directory Directory: '/home/runner/.local/share/org.getlantern.lantern'
+[Debug] app-Logger: Loaded cached user data
+[Info] app-Logger: User is not Pro. Skipping device check.
+[Debug] app-Logger: Setting up app event listener...
+➜ There are no translations in "c" for "settings".
+➜ There are no translations in "c" for "sign_in".
+➜ There are no translations in "c" for "unbounded".
+time="2026-12-06 16:11:20.508 UTC" level=DEBUG msg="Startup user-data fetch succeeded" userID=[REDACTED] attempt=1 pkg=lantern source.func=(*LanternCore).fetchUserDataIfNeeded source.file=lantern/lantern-core/core.go:418
+time="2026-12-06 16:11:20.508 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:20.508 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "vpn".
+➜ There are no translations in "c" for "vpn".
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "get_unlimited_data".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "split_tunneling".
+➜ There are no translations in "c" for "vpn_status".
+➜ There are no translations in "c" for "smart_location".
+➜ Translation-key in "en-US" is missing: "U.S.A. - Ashburn".
+[Info] app-Logger: User has not completed onboarding, navigating to Onboarding Screen
+time="2026-12-06 16:11:21.018 UTC" level=DEBUG msg="Notifying Flutter" pkg=lantern source.func=(*LanternCore).notifyFlutter source.file=lantern/lantern-core/core.go:397
+time="2026-12-06 16:11:21.018 UTC" level=DEBUG msg="Sending event to Flutter:" event="[REDACTED *utils.FlutterEvent]" source=ffi.go:92
+[nativeapi] SNI: no StatusNotifierWatcher found; tray icon may not appear
+[Debug] app-Logger: Received app event of type: user-data
+[Debug] app-Logger: Data cap info: {enabled: true, usage: {bytesAllotted: 512000000, bytesUsed: 0, allotmentStartTime: , allotmentEndTime: }}
+time="2026-12-06 16:11:21.044 UTC" level=DEBUG msg="Getting user data locally" source=ffi.go:732
+[Debug] app-Logger: Updating country code to: US
+[Info] app-Logger: [AppPurchase] Skipping init: store billing unavailable on this build
+➜ There are no translations in "c" for "welcome_to_lantern".
+➜ There are no translations in "c" for "lantern_pro_tagline".
+➜ There are no translations in "c" for "choose_your_routing_mode".
+➜ There are no translations in "c" for "change_anytime_in_routing_mode_settings".
+➜ There are no translations in "c" for "get_started".
+➜ There are no translations in "c" for "skip_connect_now".
+➜ There are no translations in "c" for "settings".
+➜ There are no translations in "c" for "sign_in".
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "routing_mode".
+➜ There are no translations in "c" for "full_tunnel".
+➜ There are no translations in "c" for "split_tunneling".
+➜ There are no translations in "c" for "get_unlimited_data".
+➜ There are no translations in "c" for "upgrade_to_pro".
+➜ There are no translations in "c" for "daily_data_cap_reached_message".
+➜ There are no translations in "c" for "daily_data_usage".
+➜ There are no translations in "c" for "mb".
+➜ There are no translations in "c" for "smart_location".
+➜ Translation-key in "en-US" is missing: "U.S.A. - Ashburn".
+➜ There are no translations in "c" for "vpn_status".
+➜ There are no translations in "c" for "vpn".
+➜ There are no translations in "c" for "vpn".
+➜ There are no translations in "c" for "unbounded".
+➜ There are no translations in "c" for "unbounded".
+[Debug] app-Logger: Reloaded cached user data
+[Info] app-Logger: User is not Pro. Skipping device check.
++ [[ 124 -ne 124 ]]
++ sudo systemctl stop lanternd.service
++ echo 'Installed daemon + Xvfb GUI smoke test: PASS'
+Installed daemon + Xvfb GUI smoke test: PASS

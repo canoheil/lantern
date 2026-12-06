@@ -1,0 +1,42 @@
+=== Emulated Intel Sandy Bridge (x86-64-v2: NO AVX2, NO FMA, NO BMI2) Verification ===
+qemu-x86_64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+
+--- Negative Control 1: binary with x86-64-v3 ELF ISA note MUST fail on SandyBridge ---
+v3note rc=127 output: /tmp/tmp.L25vida2PR/v3note: CPU ISA level is lower than required
+
+--- Negative Control 2: binary executing unconditional AVX2 insn MUST trap SIGILL on SandyBridge ---
+avx2_ill rc=132 output: qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+
+--- Positive Test 1: lanternd --help on emulated SandyBridge CPU ---
+lanternd — Lantern VPN daemon
+Usage: lanternd <command> [<args>]
+
+Options:
+  --help, -h             display this help and exit
+
+Commands:
+  run                    run the daemon
+  install                install as system service
+  uninstall              uninstall system service
+  version                print version
+  migrate                import a legacy Windows user
+lanternd --help rc=0
+
+--- Positive Test 2: dlopen + FFI call into liblantern.so & all bundled .so on SandyBridge CPU ---
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/liblantern.so
+OK liblantern.so availableFeatures() -> {"error":"not_initialized"}
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libapp.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libapp_links_linux_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libcnativeapi.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libdartjni.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libdesktop_drop_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libdesktop_webview_window_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libfile_selector_linux_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libflutter_linux_gtk.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libflutter_secure_storage_linux_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/libflutter_timezone_plugin.so
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/liblantern.so
+OK liblantern.so availableFeatures() -> {"error":"not_initialized"}
+OK dlopen: /home/runner/work/lantern/lantern/build/linux/x64/release/bundle/lib/liburl_launcher_linux_plugin.so
+=== SandyBridge QEMU verification: PASS ===

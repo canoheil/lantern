@@ -1,0 +1,3 @@
+JOB_STATUS=success
+RUN_URL=https://github.com/canoheil/lantern/actions/runs/47670458141
+COMMIT=aacac0855b44135ae9108c9ad7847d2fb78b2d94

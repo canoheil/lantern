@@ -1,0 +1,250 @@
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a volunteer's kept session also switches to SmC
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch keeps a resumed Unbounded session without a manual port
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch keeps a resumed Unbounded session on iOS
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch stops a resumed SmC session when auto-enable is off
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch keeps a resumed SmC session when auto-enable is on
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch auto-starts Unbounded when nothing was resumed
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch does nothing when nothing was resumed and auto-enable is off
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a toggle while the helper view is pending is not ignored, and the reconciliation leaves the choice alone
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a stop while the helper view is pending is final
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a fallback while the helper view is pending is stopped once it completes
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a fallback still running when the view arrives is waited for and stopped
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a toggle after a fallback while the view is pending still wins
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a wanted fallback is kept, not switched back to SmC
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a pairing approved while a fallback runs keeps the session, though the view said nobody
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a pairing approved during the helper wait keeps the session
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch settings changed during the wait decide
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a helper start skipped during the stop runs once it is done
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a fallback that finished before the reconciliation is not switched back to SmC
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a toggle during the reconciliation stops the launch auto-start
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch survives Home going away mid-reconciliation
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a probe that fails before the core is up is asked again
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a manual port removed during the wait is not switched to
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch auto-enable turned off during a fallback loads the view and decides from it
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a flag that turns off during the reconciliation stops the session and is not undone by the auto-start
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch Unbounded unavailable: a resumed SmC session is stopped
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch Unbounded unavailable is not wanted even with auto-enable on
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch Unbounded unavailable keeps a session that helps a friend
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch flags not loaded yet are fetched, not taken as unavailable
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a flag that turns on after launch still auto-starts once
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a VPN connect during the reconciliation does not start on top of a resumed session
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch a VPN connect during the reconciliation leaves exactly one start to the launch
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: reconcileLaunch runs once, and never on a session this run started
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: toggle without a context starts once consent is acknowledged
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: toggle without a context does nothing without consent
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: toggle without a context stops an active session
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: a stop wins over a fallback a launch stop of a starting SmC session
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: a stop wins over a fallback a toggle-off of a starting SmC session
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: a stop wins over a fallback a stop that begins while a fallback runs ends with both off
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_notifier_test.dart: helperAutoStartAllowed mirrors lantern-cloud censoredCountries
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: polls fast only while the tab is visible
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: stops in the background and resumes in the foreground
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: keeps fast polling while sharing, even in the background
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: a failed call is retried
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: a superseded failure does not change state
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: after failures, state falls back to what the backend has
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/share_snapshot_polling_test.dart: slows down while another route covers Home
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab "Become a Personal Proxy" shows in an uncensored country
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab no invite row where sharing may not start ("")
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab no invite row where sharing may not start ("IR")
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab no invite row where sharing may not start ("CN")
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab a volunteer waiting on a claim sees the invite row before the country is known
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab a volunteer sees the connections card instead, and no "You're helping"
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab the keystore-reset notice shows to a volunteer helping nobody
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab "Helping right now" shows a choice still being saved (requested true over saved false)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab "Helping right now" shows a choice still being saved (requested false over saved true)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: restores a running backend without recounting lifetime arrivals
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: reconciles missed disconnects and new arrivals idempotently
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: enabled is distinct from running and backend stop clears peers
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: counts connections completed between snapshots and rebases after restart
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: backend loss clears stale running status and peers
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: recovered peers replay without a new-arrival animation
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats seeds lifetime totals from settings
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab "Helping right now" says whom (helpOthers true) and opens Who you're helping
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats baseline, deltas, speed, and per-country attribution
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats counter resets and new epochs count from zero
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats persists on a throttle and when sharing stops
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats a stopped snapshot saves its final counters at once
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab "Helping right now" says whom (helpOthers false) and opens Who you're helping
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats a throttled save is deferred, not dropped
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats resumes from the persisted watermark after an app restart
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats resumes direct sharing from its persisted watermark
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: relay stats snapshots without byte counters (older radiance) are tolerated
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab status, both counts and the Become row fit above the fold at the default size
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: helper invites on the tab status, both counts and the connections card fit above the fold at the default size
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: failed ShareMode.smc stop is visible and can be retried
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: session counter records only successful starts
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: pending auto-start ignores failure after disposal
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: a helper start falling back to Unbounded stops instead once this device helps nobody
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: failed ShareMode.unbounded stop is visible and can be retried
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: a helper start falling back to Unbounded stops instead once the country is censored
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: a helper start falling back to Unbounded falls back while still eligible
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: pending fallback ignores failures after disposal
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: fallback clears peers and serializes snapshots and toggles
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: waiting pill stays over the globe at 320x568, scale 1.0
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: a failed stop keeps Unbounded reported on
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: a failed stop keeps SmC reported on
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: counts final Unbounded bytes that arrive during SmC
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: waiting pill stays over the globe at 320x568, scale 2.0
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/snapshot_test.dart: SmC relay snapshots drive speed, data, and countries
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: content outside the globe scrolls on a small screen (variant: TargetPlatform.iOS)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: content outside the globe scrolls on a small screen (variant: TargetPlatform.android)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: globe owns touch drag Offset(-8.0, 0.0) inside scroll view and pager (variant: TargetPlatform.iOS)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: globe owns touch drag Offset(-8.0, 0.0) inside scroll view and pager (variant: TargetPlatform.android)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: globe owns touch drag Offset(0.0, -8.0) inside scroll view and pager (variant: TargetPlatform.iOS)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: globe owns touch drag Offset(0.0, -8.0) inside scroll view and pager (variant: TargetPlatform.android)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: busy switch blocks taps, drags, and semantic tap actions
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: long status wraps beside the info icon at large text
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: keeps lifetime impact visible while sharing is disabled
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_route_observer_test.dart: the app's observer blocks the QR scanner
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_route_observer_test.dart: is not ready before the shell has a page route
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_route_observer_test.dart: blocks configured, popup, and fullscreen routes
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_route_observer_test.dart: tracks routes replaced in place, removed, or newly discovered
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: actual Action Mode screen mounts with live state and welcome dialog scrolls
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: the Welcome to Action Mode dialog offers Auto-enable Action Mode, off until checked, and checking it saves the setting
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: both auto-enable controls edit the same saved preference
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: declining consent leaves auto-enable off
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: Action Mode tab controls stay usable at 360x640, scale 1.0, Brightness.dark
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: Action Mode tab controls stay usable at 360x640, scale 1.0, Brightness.light
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: Action Mode tab controls stay usable at 360x640, scale 2.0, Brightness.dark
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: Action Mode tab controls stay usable at 360x640, scale 2.0, Brightness.light
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: desktop AppBar contains full labels at text scale 1.0
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: desktop AppBar contains full labels at text scale 2.0
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: desktop AppBar contains full labels at text scale 3.0
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: navigation selects Action Mode with large text, desktop=false
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: navigation selects Action Mode with large text, desktop=true
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: total helped row opens the stats sheet (Brightness.dark)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: total helped row opens the stats sheet (Brightness.light)
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: advanced stats orders countries by data
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: a country with people but no bytes shows people only
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: advanced stats shows an empty state at large text
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: advanced stats in SmC shows the same figures as WebRTC
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: status line reads Enabled in ShareMode.unbounded mode
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: status line reads Enabled in ShareMode.smc mode
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: session row after 0 sessions, prior data false: shown=false
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: session row after 1 sessions, prior data false: shown=false
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: presents plain text, dismiss action, and acknowledges on visible
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: session row after 2 sessions, prior data false: shown=true
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: session row after 1 sessions, prior data true: shown=true
+✅ /home/runner/work/lantern/lantern/test/features/action_mode/action_mode_widgets_test.dart: advanced stats explains a fallback to WebRTC
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: routes a validated CTA and exposes keyboard-focusable controls
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: contains CTA failures after dismissing the message
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: removes a visible message when it expires
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: enforces one displayed message per Flutter session
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: queues in background and reconciles on foreground
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: queues until the main shell enables presentation
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: revalidates queued content before presenting after a blocked flow
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: retains accessible messages and exposes the close action
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: wraps translated actions at large text sizes
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: releases an unshown claim when the host is disposed
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: does not remove an application snackbar when the host deactivates
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: does not remove an application snackbar when a message expires before display
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: does not wedge when a claimed message expires before display
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: queues behind a dialog and rechecks expiration before display
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: dismisses a visible message when a critical dialog opens
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_host_test.dart: supports RTL, large text, long copy, and live-region semantics
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: loads current state at startup and reloads on availability
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: claims once and acknowledges only after presentation
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: drops stale content when the native bridge returns a failure
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: drops expired messages before they can be claimed
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: foreground reconciliation pulls current state and requests refresh
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: pauses polling while backgrounded
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: serializes native lifecycle updates
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: clears queued content while revalidating the current account
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: coalesces lifecycle changes without a stale foreground refresh
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: retries acknowledgment without displaying again
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: retries acknowledgment when the bridge returns a failure
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: abandons a retry after switching accounts
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_controller_test.dart: bounds failed acknowledgment attempts
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_action_dispatcher_test.dart: application dispatcher opens plans through the shared app router
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_action_dispatcher_test.dart: routes validated HTTPS and plans actions to typed callbacks
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_action_dispatcher_test.dart: refuses non-HTTPS, relative, and credential-bearing URLs
+✅ /home/runner/work/lantern/lantern/test/features/logs/log_exporter_test.dart: existingLogFiles skips missing paths
+✅ /home/runner/work/lantern/lantern/test/features/logs/log_exporter_test.dart: writeDiagnosticLogBundle writes each log with headers
+✅ /home/runner/work/lantern/lantern/test/features/logs/log_exporter_test.dart: diagnosticLogExportFileName is safe for Windows paths
+✅ /home/runner/work/lantern/lantern/test/features/user_message/user_message_action_dispatcher_test.dart: on TV an HTTPS action shows the link as a QR code
+➜ Translation-key in "en-US" is missing: "open_on_another_device".
+➜ Translation-key in "en-US" is missing: "open_on_another_device_hint".
+➜ Translation-key in "en-US" is missing: "close".
+✅ /home/runner/work/lantern/lantern/test/features/logs/logs_buffer_test.dart: latestLogsForDisplay keeps all lines when under cap
+✅ /home/runner/work/lantern/lantern/test/features/logs/logs_buffer_test.dart: latestLogsForDisplay keeps only most recent lines when over cap
+✅ /home/runner/work/lantern/lantern/test/features/logs/log_stream_screen_test.dart: diagnostic logs screen renders streaming updates
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+➜ Translation-key in "en-US" is missing: "diagnostic_logs".
+✅ /home/runner/work/lantern/lantern/test/macos_extension_state_test.dart: MacOSExtensionState parses typed map payloads from event channel
+✅ /home/runner/work/lantern/lantern/test/macos_extension_state_test.dart: MacOSExtensionState parses structured status events
+✅ /home/runner/work/lantern/lantern/test/macos_extension_state_test.dart: MacOSExtensionState parses requiresReboot from structured and legacy payloads
+✅ /home/runner/work/lantern/lantern/test/macos_extension_state_test.dart: MacOSExtensionState parses requiresEnable as not ready
+✅ /home/runner/work/lantern/lantern/test/macos_extension_state_test.dart: MacOSExtensionState treats activated as ready
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: en.po loads and is not empty
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ar.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: bn.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: es-cu.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: es.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: fa.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: fr-ca.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: fr.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: hi.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ms.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: my.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ps.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: pt_BR.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ru.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: th.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: tk.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: tr.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ur-in.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: ur.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: vi.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: zh-Hans.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/localization_po_test.dart: zh-Hant.po loads and agrees with en.po
+✅ /home/runner/work/lantern/lantern/test/lantern/split_tunnel_platform_bridge_test.dart: state, policy and app clear use complete snapshots
+✅ /home/runner/work/lantern/lantern/test/lantern/split_tunnel_platform_bridge_test.dart: read and mutation failures are not successful empty responses
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+✅ /home/runner/work/lantern/lantern/test/lantern/split_tunnel_platform_bridge_test.dart: legacy daemon reports its actual policy without claiming support
+✅ /home/runner/work/lantern/lantern/test/lantern/split_tunnel_platform_bridge_test.dart: invalid state and filter payloads propagate as read failures
+➜ Translation-key in "en-US" is missing: "err_connection_failed".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+➜ Translation-key in "en-US" is missing: "err_connection_failed".
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: intro cleanup marks it seen before late flags can open it
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: intro cleanup does not wait when no intro is open
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: waiting for the VPN toggle closes an intro that opens late
+VPN smoke: closing the Personal Proxies introduction
+VPN smoke: closing the Personal Proxies introduction
+VPN smoke: closing the Personal Proxies introduction
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: intro cleanup closes an open intro and leaves Home usable
+VPN smoke: closing the Personal Proxies introduction
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: intro cleanup leaves onboarding and other settings alone
+✅ /home/runner/work/lantern/lantern/test/lantern/private_server_platform_bridge_test.dart: private server imports require certificate verification
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: connect smoke confirms the VPN conflict dialog
+VPN smoke: confirming Connect anyway in the VPN conflict dialog
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: connect smoke also works without a VPN conflict
+✅ /home/runner/work/lantern/lantern/test/integration/vpn_smoke_helpers_test.dart: waiting for disconnect does not confirm a VPN conflict
+✅ /home/runner/work/lantern/lantern/test/lantern/user_message_platform_bridge_test.dart: pulls, refreshes, and acknowledges through the shared native channel
+✅ /home/runner/work/lantern/lantern/test/lantern/oauth_platform_bridge_test.dart: authenticateInApp returns the callback URL
+✅ /home/runner/work/lantern/lantern/test/lantern/oauth_platform_bridge_test.dart: authenticateInApp returns null when the user closes the sheet
+✅ /home/runner/work/lantern/lantern/test/lantern/oauth_platform_bridge_test.dart: authenticateInApp fails when the sheet cannot start
+➜ Translation-key in "en-US" is missing: "an_error_occurred".
+✅ /home/runner/work/lantern/lantern/test/app_image_paths_test.dart: AppImagePaths.safeFlagPath returns correct path for valid 2-letter country codes
+✅ /home/runner/work/lantern/lantern/test/app_image_paths_test.dart: AppImagePaths.safeFlagPath handles uppercase country codes correctly
+✅ /home/runner/work/lantern/lantern/test/app_image_paths_test.dart: AppImagePaths.safeFlagPath handles country codes with whitespace
+✅ /home/runner/work/lantern/lantern/test/app_image_paths_test.dart: AppImagePaths.safeFlagPath returns null for invalid country codes
+✅ /home/runner/work/lantern/lantern/test/app_image_paths_test.dart: AppImagePaths.safeFlagPath validates all available flag assets exist in the set
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: prefers the daemon rule file over legacy client files
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: uses redirected Windows directories with trailing separators
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: does not build relative paths from missing environment values
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: reads the active file before a stale legacy file
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: reads nested rule values without matching other fields
+✅ /home/runner/work/lantern/lantern/test/integration_test/split_tunneling_smoke_helpers_test.dart: distinguishes an empty rule set from invalid configuration
+::endgroup::
+
+🎉 1430 tests passed, 10 skipped.

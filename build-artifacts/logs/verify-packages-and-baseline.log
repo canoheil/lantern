@@ -1,0 +1,110 @@
+=== 1. Negative self-test of verify_cpu_baseline.sh against synthetic v3 binary ===
+FAIL (requires x86-64-v3): /tmp/tmp.zvGwfdgkR1/v3_bin  [x86 ISA needed: x86-64-baseline, x86-64-v3]
+verify_cpu_baseline: FAILED — one or more binaries require an ISA level above x86-64-v2.
+Build on Ubuntu 24.04 (non-amd64v3) and set GOAMD64=v2 + -march=x86-64-v2.
+Self-test OK: synthetic x86-64-v3 binary was rejected as expected.
+
+=== 2. make verify-cpu-baseline (bundle + build outputs) ===
+./scripts/ci/verify_cpu_baseline.sh \
+	bin/linux/liblantern.so \
+	bin/linux-amd64/lanternd \
+	build/linux/x64/release/bundle
+OK   (no ISA note):   bin/linux/liblantern.so
+OK   (max v2):        bin/linux-amd64/lanternd  [x86 ISA needed: x86-64-baseline]
+OK   (max v2):        build/linux/x64/release/bundle/lantern  [x86 ISA needed: x86-64-baseline]
+OK   (max v2):        build/linux/x64/release/bundle/lanternd  [x86 ISA needed: x86-64-baseline]
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libapp.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libapp_links_linux_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libcnativeapi.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libdartjni.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libdesktop_drop_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libdesktop_webview_window_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libfile_selector_linux_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libflutter_linux_gtk.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libflutter_secure_storage_linux_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/libflutter_timezone_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/liblantern.so
+OK   (no ISA note):   build/linux/x64/release/bundle/lib/liburl_launcher_linux_plugin.so
+OK   (no ISA note):   build/linux/x64/release/bundle/liblantern.so
+verify_cpu_baseline: PASS — all 17 ELF binaries are x86-64-v2 compatible.
+
+=== 3. Verify .deb package (scripts/ci/verify_linux_package.sh) ===
+OK   (max v2):        /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lantern  [x86 ISA needed: x86-64-baseline]
+OK   (max v2):        /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lanternd  [x86 ISA needed: x86-64-baseline]
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libapp.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libapp_links_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libcnativeapi.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libdartjni.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libdesktop_drop_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libdesktop_webview_window_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libfile_selector_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libflutter_linux_gtk.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libflutter_secure_storage_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/libflutter_timezone_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/liblantern.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/lib/liburl_launcher_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.Gj6dAnbg2H/root/usr/lib/lantern/liblantern.so
+verify_cpu_baseline: PASS — all 15 ELF binaries are x86-64-v2 compatible.
+linux package verification passed: ./lantern-installer-nightly.deb
+
+=== 4. Verify .rpm package metadata, dependencies, and extracted ELF binaries ===
+Name        : lantern
+Version     : 9.0.29+96
+Release     : 1
+Architecture: x86_64
+Install Date: (not installed)
+Group       : applications/Internet
+Size        : 288553398
+License     : Other
+Signature   : (none)
+Source RPM  : lantern-9.0.29+96-1.src.rpm
+Build Date  : Sun Dec  6 16:09:11 2026
+Build Host  : ip-10-0-139-182
+Packager    : teamlantern <admin@getlantern.org>
+Vendor      : teamlantern
+URL         : https://getlantern.org
+Summary     : Lantern
+Description :
+Lantern
+--- RPM dependencies ---
+gtk3
+libayatana-appindicator-gtk3
+xz-libs
+libblkid
+webkit2gtk4.1
+libsecret
+cpio: Removing leading `/' from member names
+OK   (max v2):        /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lantern  [x86 ISA needed: x86-64-baseline]
+OK   (max v2):        /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lanternd  [x86 ISA needed: x86-64-baseline]
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libapp.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libapp_links_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libcnativeapi.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libdartjni.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libdesktop_drop_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libdesktop_webview_window_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libfile_selector_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libflutter_linux_gtk.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libflutter_secure_storage_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/libflutter_timezone_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/liblantern.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/lib/liburl_launcher_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.lccNh2DcnV/usr/lib/lantern/liblantern.so
+verify_cpu_baseline: PASS — all 15 ELF binaries are x86-64-v2 compatible.
+
+=== 5. Verify Arch .pkg.tar.zst extracted ELF binaries ===
+OK   (max v2):        /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lantern  [x86 ISA needed: x86-64-baseline]
+OK   (max v2):        /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lanternd  [x86 ISA needed: x86-64-baseline]
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libapp.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libapp_links_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libcnativeapi.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libdartjni.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libdesktop_drop_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libdesktop_webview_window_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libfile_selector_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libflutter_linux_gtk.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libflutter_secure_storage_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/libflutter_timezone_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/liblantern.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/lib/liburl_launcher_linux_plugin.so
+OK   (no ISA note):   /tmp/tmp.8tGhZw5MwT/usr/lib/lantern/liblantern.so
+verify_cpu_baseline: PASS — all 15 ELF binaries are x86-64-v2 compatible.
