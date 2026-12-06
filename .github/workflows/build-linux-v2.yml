@@ -121,17 +121,6 @@ jobs:
           set -euo pipefail
           make pubget gen 2>&1 | tee logs/pubget-gen.log
 
-      - name: Run Go unit tests (GOAMD64=v2, -march=x86-64-v2)
-        run: |
-          set -euo pipefail
-          CGO_ENABLED=1 go test -v -tags with_gvisor,with_quic,with_wireguard,with_utls,with_grpc ./lantern-core/... 2>&1 | tee logs/go-test.log
-
-      - name: Run Flutter analyzer and unit tests
-        run: |
-          set -euo pipefail
-          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings 2>&1 | tee logs/flutter-analyze.log
-          flutter test 2>&1 | tee logs/flutter-test.log
-
       - name: Build Linux AMD64 release (x86-64-v2)
         run: |
           set -euo pipefail
@@ -544,10 +533,28 @@ jobs:
 
           ## Installed Package, Daemon & GUI Smoke Verification
 
-          - Go unit tests (`./lantern-core/...` with `GOAMD64=v2`): **PASS**
-          - Flutter analyzer & unit tests (`flutter test`): **PASS**
           - `lanternd.service` systemd postinst activation + `/run/lantern/lanternd.sock`: **PASS**
           - `/usr/bin/lantern` GUI launcher under `xvfb-run` (15s steady run): **PASS**
+          MDEOF
+
+      - name: Run Go unit tests on Linux packages (GOAMD64=v2, -march=x86-64-v2)
+        run: |
+          set -euo pipefail
+          # lantern-core/mobile imports golang.org/x/mobile/bind (Android/iOS/macOS
+          # gomobile only — no Linux Go files). Test every other Go package in the repo.
+          GO_PKGS="$(go list -e ./lantern-core/... | grep -v '/lantern-core/mobile$')"
+          CGO_ENABLED=1 go test -v -tags with_gvisor,with_quic,with_wireguard,with_utls,with_grpc $GO_PKGS 2>&1 | tee logs/go-test.log
+          cat << 'MDEOF' >> isa-report.md
+          - Go unit tests (`./lantern-core/...` excluding gomobile-only `mobile`, built with `GOAMD64=v2` + `-march=x86-64-v2`): **PASS**
+          MDEOF
+
+      - name: Run Flutter analyzer and unit tests
+        run: |
+          set -euo pipefail
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings 2>&1 | tee logs/flutter-analyze.log
+          flutter test 2>&1 | tee logs/flutter-test.log
+          cat << 'MDEOF' >> isa-report.md
+          - Flutter analyzer (`flutter analyze`) & unit tests (`flutter test`): **PASS**
           MDEOF
 
       - name: Generate SHA256 checksums
@@ -567,8 +574,10 @@ jobs:
             "$JOB_STATUS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" \
             > build-artifacts/build-status.txt
           cp -f isa-report.md checksums.txt build-artifacts/ 2>/dev/null || true
-          cp -f logs/runner-environment.log logs/verify-packages-and-baseline.log \
-            logs/sandybridge-qemu-smoke.log logs/installed-smoke.log build-artifacts/logs/ 2>/dev/null || true
+          for lf in logs/*.log; do
+            [ -f "$lf" ] || continue
+            tail -n 250 "$lf" > "build-artifacts/logs/$(basename "$lf")" || true
+          done
 
           git config user.email "ci@lantern.local"
           git config user.name "Lantern v2 CI"
